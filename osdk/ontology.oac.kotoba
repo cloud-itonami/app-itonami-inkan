@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-inkan
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.inkansealtypesetting.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-inkan")
+  (:iri-base "https://itonami.cloud/ns/inkan-seal-typesetting#")
+
+  (class :inkan-seal-typesetting/SealKind
+    (:extends [:kotoba/Resource])
+    (:implements [:inkan-seal-typesetting/DomainGovernedArtifact])
+    (:primary-key :inkan-seal-typesetting/kindId)
+    (:required [:inkan-seal-typesetting/kindId :inkan-seal-typesetting/displayName :inkan-seal-typesetting/shapeClass :inkan-seal-typesetting/hasDoubleBorder :inkan-seal-typesetting/columnCount :inkan-seal-typesetting/intendedUse :inkan-seal-typesetting/blueprintId])
+    (:invariant "Each SealKind must have a unique kindId and a valid shapeClass of either 'round' or 'square'.")
+    (:meaning "Classification"))
+
+  (class :inkan-seal-typesetting/ImpressionSpec
+    (:extends [:kotoba/Resource])
+    (:implements [:inkan-seal-typesetting/DomainGovernedArtifact])
+    (:primary-key :inkan-seal-typesetting/specId)
+    (:required [:inkan-seal-typesetting/specId :inkan-seal-typesetting/primaryText :inkan-seal-typesetting/innerText :inkan-seal-typesetting/dateValue :inkan-seal-typesetting/sizeMm :inkan-seal-typesetting/colorHex :inkan-seal-typesetting/borderMm :inkan-seal-typesetting/kindId])
+    (:invariant "An ImpressionSpec must reference exactly one SealKind and have sizeMm > 0.")
+    (:meaning "Specification"))
+
+  (class :inkan-seal-typesetting/SealGeometry
+    (:extends [:kotoba/Resource])
+    (:implements [:inkan-seal-typesetting/DomainGovernedArtifact])
+    (:primary-key :inkan-seal-typesetting/geometryId)
+    (:required [:inkan-seal-typesetting/geometryId :inkan-seal-typesetting/outerRadiusMm :inkan-seal-typesetting/innerRadiusMm :inkan-seal-typesetting/cellCount :inkan-seal-typesetting/cellWidthMm :inkan-seal-typesetting/cellHeightMm :inkan-seal-typesetting/textPositions :inkan-seal-typesetting/specId])
+    (:invariant "A SealGeometry must be derived from exactly one ImpressionSpec and all cell dimensions must be positive.")
+    (:meaning "Computation"))
+
+  (class :inkan-seal-typesetting/SvgArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:inkan-seal-typesetting/DomainGovernedArtifact])
+    (:primary-key :inkan-seal-typesetting/artifactId)
+    (:required [:inkan-seal-typesetting/artifactId :inkan-seal-typesetting/svgContent :inkan-seal-typesetting/widthPx :inkan-seal-typesetting/heightPx :inkan-seal-typesetting/renderedAt :inkan-seal-typesetting/rendererVersion :inkan-seal-typesetting/geometryId])
+    (:invariant "An SvgArtifact must be produced from exactly one SealGeometry and contain valid SVG markup.")
+    (:meaning "Output"))
+
+  (class :inkan-seal-typesetting/SealTestSuite
+    (:extends [:kotoba/Resource])
+    (:implements [:inkan-seal-typesetting/DomainGovernedArtifact])
+    (:primary-key :inkan-seal-typesetting/suiteId)
+    (:required [:inkan-seal-typesetting/suiteId :inkan-seal-typesetting/suiteName :inkan-seal-typesetting/testCount :inkan-seal-typesetting/passCount :inkan-seal-typesetting/failCount :inkan-seal-typesetting/lastRunAt :inkan-seal-typesetting/specId])
+    (:invariant "A SealTestSuite must have passCount + failCount equal to testCount.")
+    (:meaning "Validation"))
+
+  (class :inkan-seal-typesetting/BlueprintRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:inkan-seal-typesetting/DomainGovernedArtifact])
+    (:primary-key :inkan-seal-typesetting/blueprintId)
+    (:required [:inkan-seal-typesetting/blueprintId :inkan-seal-typesetting/blueprintName :inkan-seal-typesetting/isicCode :inkan-seal-typesetting/domainTag :inkan-seal-typesetting/registeredAt])
+    (:invariant "A BlueprintRecord must have a valid ISIC Rev.5 code matching the pattern ^[0-9]{4,5}$.")
+    (:meaning "Registry"))
+
+  (relation :inkan-seal-typesetting/kindToSpec
+    (:from :inkan-seal-typesetting/SealKind)
+    (:to :inkan-seal-typesetting/ImpressionSpec)
+    (:foreign-key :inkan-seal-typesetting/kindId))
+
+  (relation :inkan-seal-typesetting/specToGeometry
+    (:from :inkan-seal-typesetting/ImpressionSpec)
+    (:to :inkan-seal-typesetting/SealGeometry)
+    (:foreign-key :inkan-seal-typesetting/specId))
+
+  (relation :inkan-seal-typesetting/geometryToArtifact
+    (:from :inkan-seal-typesetting/SealGeometry)
+    (:to :inkan-seal-typesetting/SvgArtifact)
+    (:foreign-key :inkan-seal-typesetting/geometryId))
+
+  (relation :inkan-seal-typesetting/specToTestSuite
+    (:from :inkan-seal-typesetting/ImpressionSpec)
+    (:to :inkan-seal-typesetting/SealTestSuite)
+    (:foreign-key :inkan-seal-typesetting/specId))
+
+  (relation :inkan-seal-typesetting/blueprintToKind
+    (:from :inkan-seal-typesetting/BlueprintRecord)
+    (:to :inkan-seal-typesetting/SealKind)
+    (:foreign-key :inkan-seal-typesetting/blueprintId))
+
+  (action :inkan-seal-typesetting/register-seal-kind
+    (:target :inkan-seal-typesetting/SealKind)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new seal impression kind with its shape class, border configuration, and intended use case."))
+
+  (action :inkan-seal-typesetting/create-impression-spec
+    (:target :inkan-seal-typesetting/ImpressionSpec)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new impression specification by selecting a seal kind and providing text, dimensions, and rendering parameters."))
+
+  (action :inkan-seal-typesetting/compute-seal-geometry
+    (:target :inkan-seal-typesetting/SealGeometry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger geometry computation for an impression specification, producing cell layout and text positions."))
+
+  (action :inkan-seal-typesetting/render-svg-artifact
+    (:target :inkan-seal-typesetting/SvgArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Render a seal impression specification into an SVG document using the computed geometry."))
+
+  (action :inkan-seal-typesetting/run-test-suite
+    (:target :inkan-seal-typesetting/SealTestSuite)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute a kotoba.test suite against the current geometry and SVG modules, updating pass/fail counts."))
+
+  (action :inkan-seal-typesetting/register-blueprint
+    (:target :inkan-seal-typesetting/BlueprintRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register or update a blueprint.edn record with ISIC Rev.5 classification for the itonami-lib registry."))
+
+)
