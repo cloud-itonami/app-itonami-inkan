@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-inkan-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiInkan",
+  "ontologySha256": "ac29e7204cbe671ac0111851da3138aeb1a59a8c6d9601ccae59119c3901d9ce",
+  "ontologyMetadataSha256": "d970d1befefdf3feaea26efd5d26be72a97073a3c6fb26224211f8c41519c6ee",
+  "sdkTreeSha256": "91e41d32c4d65962e51b151538e9d7030baf4c7cd88ae503af0a3e11f41cb5a5",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f50074f2df1475396828cd5f5624aec5542a1161b0ab0c5049b3fe8e6e0d6431"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "500356db9d0310669f7620ba60bf152d9adc145d77114ab3a3f5e421fa95e9e9"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "d1caa44d018efe99f02f4bac71637951923b8aff55e01b604fc3469573f3f808"
+    },
+    {
+      "path": "sdk/ontology/actions/computeSealGeometry.ts",
+      "sha256": "f980c80e1171a9f6f12f1239e3c69a9d383b0c0c5b3bd47263498c1ed051dfd4"
+    },
+    {
+      "path": "sdk/ontology/actions/createImpressionSpec.ts",
+      "sha256": "5990d8133c104a6b71586642a80f747fa933fad703e3b63c6e1a07244b8a14a9"
+    },
+    {
+      "path": "sdk/ontology/actions/registerBlueprint.ts",
+      "sha256": "35fb75d2a9a3e9cad4fa17fbc4541f23649f66530dfc75e387c364ba374935a9"
+    },
+    {
+      "path": "sdk/ontology/actions/registerSealKind.ts",
+      "sha256": "106457353e1a98e3b9522356235243530eaafeb184b4d6b139827b8d20863d6c"
+    },
+    {
+      "path": "sdk/ontology/actions/renderSvgArtifact.ts",
+      "sha256": "a79d948a9b7703ca37d0a04f705ae5e7405c9c1b6a9969eea02b05acfea3177c"
+    },
+    {
+      "path": "sdk/ontology/actions/runTestSuite.ts",
+      "sha256": "a925703e1d1141236d1f6b7972591cb0b18e01fe367942e139137263febdf96b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "22a92a2908ad4a86c57d1983782a923ae6a5e81698b728b2f71001ab51e93325"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "e5658192d6a9dced730adb33b39079c46afb5ba0166b367cf50af958de672066"
+    },
+    {
+      "path": "sdk/ontology/objects/BlueprintRecord.ts",
+      "sha256": "3c0e116c7fd993505f94c9769d910a194eeb11e8185d86a202fb60ad58a5e33c"
+    },
+    {
+      "path": "sdk/ontology/objects/ImpressionSpec.ts",
+      "sha256": "40f5f562772eae15a839146c2e40d83fe0dae6c37fc0f7ec708b946d279bd85f"
+    },
+    {
+      "path": "sdk/ontology/objects/SealGeometry.ts",
+      "sha256": "45a39664651ab9b5f972a35c4b828e0f0e349b7f14d7599cd0c1108aec9dd255"
+    },
+    {
+      "path": "sdk/ontology/objects/SealKind.ts",
+      "sha256": "758f65be7adb55c92acbc286b2a6956ce3ba4be8b704d53db1b17bdf1bb6b418"
+    },
+    {
+      "path": "sdk/ontology/objects/SealTestSuite.ts",
+      "sha256": "fa9790bb002e0c04e8b09b06e8c6c058bbee62716c469b3547ad49ae21a6dfe1"
+    },
+    {
+      "path": "sdk/ontology/objects/SvgArtifact.ts",
+      "sha256": "8d1658450e3b86489a8978c4f03e4521f10365968a38cb506a2603d0f53e72b7"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
