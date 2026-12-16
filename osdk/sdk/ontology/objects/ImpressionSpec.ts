@@ -3,7 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SealKind } from './SealKind.js';
 import type { SealGeometry } from './SealGeometry.js';
-import type { SealTestSuite } from './SealTestSuite.js';
+import type { SvgArtifact } from './SvgArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,24 +20,26 @@ import type {
 export namespace ImpressionSpec {
   export type PropertyKeys =
     | 'borderMm'
+    | 'canonicalTargetId'
     | 'colorHex'
     | 'createdAt'
-    | 'dateValue'
+    | 'dateString'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'innerText'
-    | 'kindId'
+    | 'ontologyVerificationState'
     | 'primaryText'
+    | 'repositoryAnchorId'
     | 'sizeMm'
-    | 'specId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly geometries: SealGeometry.ObjectSet;
-    readonly kind: $SingleLinkAccessor<SealKind>;
-    readonly testSuites: SealTestSuite.ObjectSet;
+    readonly sealKind: $SingleLinkAccessor<SealKind>;
+    readonly svgArtifacts: SvgArtifact.ObjectSet;
   }
 
   export interface Props {
@@ -47,6 +49,12 @@ export namespace ImpressionSpec {
      *   display name: 'BorderMm'
      */
     readonly borderMm: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,15 +70,21 @@ export namespace ImpressionSpec {
     /**
      *   property status: active
      *
-     *   display name: 'DateValue'
+     *   display name: 'DateString'
      */
-    readonly dateValue: $PropType['string'] | undefined;
+    readonly dateString: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -92,9 +106,9 @@ export namespace ImpressionSpec {
     /**
      *   property status: active
      *
-     *   display name: 'KindId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly kindId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,15 +118,15 @@ export namespace ImpressionSpec {
     /**
      *   property status: active
      *
-     *   display name: 'SizeMm'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sizeMm: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpecId'
+     *   display name: 'SizeMm'
      */
-    readonly specId: $PropType['string'];
+    readonly sizeMm: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -146,16 +160,16 @@ export interface ImpressionSpec extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ImpressionSpec';
-  primaryKeyApiName: 'specId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ImpressionSpec.ObjectSet;
     props: ImpressionSpec.Props;
     linksType: ImpressionSpec.Links;
     strictProps: ImpressionSpec.StrictProps;
-    requiredProps: 'specId';
+    requiredProps: 'entityId';
     apiName: 'ImpressionSpec';
-    description: 'A concrete typesetting specification combining a seal kind with text, dimensions, color, and rendering parameters.';
+    description: 'A concrete impression specification combining a seal kind with text, dimensions, colour, and rendering parameters.';
     displayName: 'Impression Specification';
     icon: {
       type: 'blueprint';
@@ -164,18 +178,18 @@ export interface ImpressionSpec extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       geometries: $ObjectMetadata.Link<SealGeometry, true>;
-      kind: $ObjectMetadata.Link<SealKind, false>;
-      testSuites: $ObjectMetadata.Link<SealTestSuite, true>;
+      sealKind: $ObjectMetadata.Link<SealKind, false>;
+      svgArtifacts: $ObjectMetadata.Link<SvgArtifact, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'specId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -184,6 +198,12 @@ export interface ImpressionSpec extends $ObjectTypeDefinition {
        *   display name: 'BorderMm'
        */
       borderMm: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +219,21 @@ export interface ImpressionSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DateValue'
+       *   display name: 'DateString'
        */
-      dateValue: $PropertyDef<'string', 'nullable', 'single'>;
+      dateString: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,9 +255,9 @@ export interface ImpressionSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'KindId'
+       *   display name: 'OntologyVerificationState'
        */
-      kindId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -241,15 +267,15 @@ export interface ImpressionSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SizeMm'
+       *   display name: 'RepositoryAnchorId'
        */
-      sizeMm: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecId'
+       *   display name: 'SizeMm'
        */
-      specId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      sizeMm: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -265,7 +291,7 @@ export interface ImpressionSpec extends $ObjectTypeDefinition {
     };
     rid: 'ri.ImpressionSpec';
     status: 'ACTIVE';
-    titleProperty: 'specId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -275,7 +301,7 @@ export const ImpressionSpec = {
   type: 'object',
   apiName: 'ImpressionSpec',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'specId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ImpressionSpec',

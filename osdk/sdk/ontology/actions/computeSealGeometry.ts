@@ -11,23 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeSealGeometry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     cellCount: {
       displayName: 'CellCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
-    };
-    cellHeightMm: {
-      displayName: 'CellHeightMm';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    cellWidthMm: {
-      displayName: 'CellWidthMm';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,14 +35,14 @@ export namespace computeSealGeometry {
       nullable: false;
       type: 'boolean';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    geometryId: {
-      displayName: 'GeometryId';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,23 +59,41 @@ export namespace computeSealGeometry {
       nullable: false;
       type: 'double';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     outerRadiusMm: {
       displayName: 'OuterRadiusMm';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    specId: {
-      displayName: 'SpecId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    textPositions: {
-      displayName: 'TextPositions';
+    sideLengthMm: {
+      displayName: 'SideLengthMm';
       multiplicity: false;
       nullable: true;
-      type: 'string';
+      type: 'double';
+    };
+    textEndAngle: {
+      displayName: 'TextEndAngle';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    textStartAngle: {
+      displayName: 'TextStartAngle';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,32 +110,36 @@ export namespace computeSealGeometry {
   };
 
   /**
-   * Trigger geometry computation for an impression specification, producing cell layout and text positions.
+   * Compute geometric parameters (cell grid, arc paths, text placement) for a given impression specification.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly cellCount: ActionParam.PrimitiveType<'integer'>;
-
-    readonly cellHeightMm?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly cellWidthMm?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly geometryId: ActionParam.PrimitiveType<'string'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly innerRadiusMm: ActionParam.PrimitiveType<'double'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly outerRadiusMm: ActionParam.PrimitiveType<'double'>;
 
-    readonly specId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly textPositions?: ActionParam.PrimitiveType<'string'> | null;
+    readonly sideLengthMm?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly textEndAngle?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly textStartAngle?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +149,7 @@ export namespace computeSealGeometry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Trigger geometry computation for an impression specification, producing cell layout and text positions.
+     * Compute geometric parameters (cell grid, arc paths, text placement) for a given impression specification.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeSealGeometry.Params,
@@ -148,31 +164,33 @@ export namespace computeSealGeometry {
 }
 
 /**
- * Trigger geometry computation for an impression specification, producing cell layout and text positions.
+ * Compute geometric parameters (cell grid, arc paths, text placement) for a given impression specification.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"integer">} cellCount
- * @param {ActionParam.PrimitiveType<"double">} [cellHeightMm]
- * @param {ActionParam.PrimitiveType<"double">} [cellWidthMm]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} geometryId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"double">} innerRadiusMm
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} outerRadiusMm
- * @param {ActionParam.PrimitiveType<"string">} [specId]
- * @param {ActionParam.PrimitiveType<"string">} [textPositions]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [sideLengthMm]
+ * @param {ActionParam.PrimitiveType<"double">} [textEndAngle]
+ * @param {ActionParam.PrimitiveType<"double">} [textStartAngle]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface computeSealGeometry extends ActionDefinition<computeSealGeometry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeSealGeometry';
-    description: 'Trigger geometry computation for an impression specification, producing cell layout and text positions.';
+    description: 'Compute geometric parameters (cell grid, arc paths, text placement) for a given impression specification.';
     displayName: 'Compute Seal Geometry';
     modifiedEntities: {
       SealGeometry: {

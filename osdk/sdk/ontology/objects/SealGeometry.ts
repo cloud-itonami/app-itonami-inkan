@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ImpressionSpec } from './ImpressionSpec.js';
-import type { SvgArtifact } from './SvgArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,45 +17,40 @@ import type {
 
 export namespace SealGeometry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'cellCount'
-    | 'cellHeightMm'
-    | 'cellWidthMm'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'geometryId'
     | 'governanceStatus'
     | 'innerRadiusMm'
+    | 'ontologyVerificationState'
     | 'outerRadiusMm'
-    | 'specId'
-    | 'textPositions'
+    | 'repositoryAnchorId'
+    | 'sideLengthMm'
+    | 'textEndAngle'
+    | 'textStartAngle'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly artifacts: SvgArtifact.ObjectSet;
-    readonly spec: $SingleLinkAccessor<ImpressionSpec>;
+    readonly impressionSpec: $SingleLinkAccessor<ImpressionSpec>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CellCount'
      */
     readonly cellCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CellHeightMm'
-     */
-    readonly cellHeightMm: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CellWidthMm'
-     */
-    readonly cellWidthMm: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +66,15 @@ export namespace SealGeometry {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'GeometryId'
+     *   display name: 'ExecutionMode'
      */
-    readonly geometryId: $PropType['string'];
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,21 +90,39 @@ export namespace SealGeometry {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OuterRadiusMm'
      */
     readonly outerRadiusMm: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpecId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly specId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TextPositions'
+     *   display name: 'SideLengthMm'
      */
-    readonly textPositions: $PropType['string'] | undefined;
+    readonly sideLengthMm: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TextEndAngle'
+     */
+    readonly textEndAngle: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TextStartAngle'
+     */
+    readonly textStartAngle: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -144,16 +156,16 @@ export interface SealGeometry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SealGeometry';
-  primaryKeyApiName: 'geometryId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SealGeometry.ObjectSet;
     props: SealGeometry.Props;
     linksType: SealGeometry.Links;
     strictProps: SealGeometry.StrictProps;
-    requiredProps: 'geometryId';
+    requiredProps: 'entityId';
     apiName: 'SealGeometry';
-    description: 'Computed geometric data for a seal impression, produced by the inkan.geometry module independent of any renderer.';
+    description: 'Computed geometric parameters for a seal impression, including cell grid, arc paths, and text placement coordinates.';
     displayName: 'Seal Geometry';
     icon: {
       type: 'blueprint';
@@ -162,37 +174,30 @@ export interface SealGeometry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      artifacts: $ObjectMetadata.Link<SvgArtifact, true>;
-      spec: $ObjectMetadata.Link<ImpressionSpec, false>;
+      impressionSpec: $ObjectMetadata.Link<ImpressionSpec, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'geometryId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CellCount'
        */
       cellCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CellHeightMm'
-       */
-      cellHeightMm: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CellWidthMm'
-       */
-      cellWidthMm: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,15 +213,15 @@ export interface SealGeometry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GeometryId'
+       *   display name: 'ExecutionMode'
        */
-      geometryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -232,21 +237,39 @@ export interface SealGeometry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OuterRadiusMm'
        */
       outerRadiusMm: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecId'
+       *   display name: 'RepositoryAnchorId'
        */
-      specId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TextPositions'
+       *   display name: 'SideLengthMm'
        */
-      textPositions: $PropertyDef<'string', 'nullable', 'single'>;
+      sideLengthMm: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TextEndAngle'
+       */
+      textEndAngle: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TextStartAngle'
+       */
+      textStartAngle: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,7 +285,7 @@ export interface SealGeometry extends $ObjectTypeDefinition {
     };
     rid: 'ri.SealGeometry';
     status: 'ACTIVE';
-    titleProperty: 'geometryId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +295,7 @@ export const SealGeometry = {
   type: 'object',
   apiName: 'SealGeometry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'geometryId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SealGeometry',
