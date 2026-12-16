@@ -17,6 +17,12 @@ export namespace createImpressionSpec {
       nullable: true;
       type: 'double';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     colorHex: {
       displayName: 'ColorHex';
       multiplicity: false;
@@ -29,8 +35,8 @@ export namespace createImpressionSpec {
       nullable: false;
       type: 'timestamp';
     };
-    dateValue: {
-      displayName: 'DateValue';
+    dateString: {
+      displayName: 'DateString';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -40,6 +46,12 @@ export namespace createImpressionSpec {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,8 +71,8 @@ export namespace createImpressionSpec {
       nullable: false;
       type: 'string';
     };
-    kindId: {
-      displayName: 'KindId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -71,17 +83,17 @@ export namespace createImpressionSpec {
       nullable: false;
       type: 'string';
     };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     sizeMm: {
       displayName: 'SizeMm';
       multiplicity: false;
       nullable: true;
       type: 'double';
-    };
-    specId: {
-      displayName: 'SpecId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,18 +110,22 @@ export namespace createImpressionSpec {
   };
 
   /**
-   * Create a new impression specification by selecting a seal kind and providing text, dimensions, and rendering parameters.
+   * Create a new impression specification combining seal kind, text content, dimensions, and rendering parameters.
    */
   export interface Params {
     readonly borderMm?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly colorHex?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dateValue: ActionParam.PrimitiveType<'string'>;
+    readonly dateString: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -117,13 +133,13 @@ export namespace createImpressionSpec {
 
     readonly innerText: ActionParam.PrimitiveType<'string'>;
 
-    readonly kindId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly primaryText: ActionParam.PrimitiveType<'string'>;
 
-    readonly sizeMm?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly specId: ActionParam.PrimitiveType<'string'>;
+    readonly sizeMm?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +149,7 @@ export namespace createImpressionSpec {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new impression specification by selecting a seal kind and providing text, dimensions, and rendering parameters.
+     * Create a new impression specification combining seal kind, text content, dimensions, and rendering parameters.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createImpressionSpec.Params,
@@ -148,31 +164,33 @@ export namespace createImpressionSpec {
 }
 
 /**
- * Create a new impression specification by selecting a seal kind and providing text, dimensions, and rendering parameters.
+ * Create a new impression specification combining seal kind, text content, dimensions, and rendering parameters.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"double">} [borderMm]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} [colorHex]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} dateValue
+ * @param {ActionParam.PrimitiveType<"string">} dateString
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} innerText
- * @param {ActionParam.PrimitiveType<"string">} [kindId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} primaryText
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} [sizeMm]
- * @param {ActionParam.PrimitiveType<"string">} specId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface createImpressionSpec extends ActionDefinition<createImpressionSpec.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createImpressionSpec';
-    description: 'Create a new impression specification by selecting a seal kind and providing text, dimensions, and rendering parameters.';
+    description: 'Create a new impression specification combining seal kind, text content, dimensions, and rendering parameters.';
     displayName: 'Create Impression Specification';
     modifiedEntities: {
       ImpressionSpec: {

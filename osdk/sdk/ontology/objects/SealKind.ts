@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ImpressionSpec } from './ImpressionSpec.js';
 import type { BlueprintRecord } from './BlueprintRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,38 +20,37 @@ import type {
 
 export namespace SealKind {
   export type PropertyKeys =
-    | 'blueprintId'
-    | 'columnCount'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'displayName'
+    | 'displayNameJa'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasDoubleBorder'
     | 'intendedUse'
-    | 'kindId'
-    | 'shapeClass'
+    | 'isDoubleRing'
+    | 'kindLabel'
+    | 'maxSizeMm'
+    | 'minSizeMm'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly blueprint: $SingleLinkAccessor<BlueprintRecord>;
-    readonly specifications: ImpressionSpec.ObjectSet;
+    readonly blueprintRecord: $SingleLinkAccessor<BlueprintRecord>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly impressionSpecs: ImpressionSpec.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BlueprintId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly blueprintId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ColumnCount'
-     */
-    readonly columnCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,15 +60,21 @@ export namespace SealKind {
     /**
      *   property status: active
      *
-     *   display name: 'DisplayName'
+     *   display name: 'DisplayNameJa'
      */
-    readonly displayName: $PropType['string'] | undefined;
+    readonly displayNameJa: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -83,27 +90,45 @@ export namespace SealKind {
     /**
      *   property status: active
      *
-     *   display name: 'HasDoubleBorder'
-     */
-    readonly hasDoubleBorder: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IntendedUse'
      */
     readonly intendedUse: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KindId'
+     *   display name: 'IsDoubleRing'
      */
-    readonly kindId: $PropType['string'];
+    readonly isDoubleRing: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShapeClass'
+     *   display name: 'KindLabel'
      */
-    readonly shapeClass: $PropType['string'] | undefined;
+    readonly kindLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MaxSizeMm'
+     */
+    readonly maxSizeMm: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MinSizeMm'
+     */
+    readonly minSizeMm: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,17 +162,17 @@ export interface SealKind extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SealKind';
-  primaryKeyApiName: 'kindId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SealKind.ObjectSet;
     props: SealKind.Props;
     linksType: SealKind.Links;
     strictProps: SealKind.StrictProps;
-    requiredProps: 'kindId';
+    requiredProps: 'entityId';
     apiName: 'SealKind';
-    description: 'A registered seal impression type (e.g. round-vertical, round-corporate, square-1) with its geometric classification and intended use case.';
-    displayName: 'Inkan Kind';
+    description: 'A registered seal impression type (e.g. round-vertical, round-corporate, square-1) with its geometric constraints and intended use.';
+    displayName: 'Seal Kind';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +180,27 @@ export interface SealKind extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      blueprint: $ObjectMetadata.Link<BlueprintRecord, false>;
-      specifications: $ObjectMetadata.Link<ImpressionSpec, true>;
+      blueprintRecord: $ObjectMetadata.Link<BlueprintRecord, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      impressionSpecs: $ObjectMetadata.Link<ImpressionSpec, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'kindId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BlueprintId'
+       *   display name: 'CanonicalTargetId'
        */
-      blueprintId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ColumnCount'
-       */
-      columnCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,15 +210,21 @@ export interface SealKind extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DisplayName'
+       *   display name: 'DisplayNameJa'
        */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
+      displayNameJa: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +240,45 @@ export interface SealKind extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasDoubleBorder'
-       */
-      hasDoubleBorder: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IntendedUse'
        */
       intendedUse: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KindId'
+       *   display name: 'IsDoubleRing'
        */
-      kindId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      isDoubleRing: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShapeClass'
+       *   display name: 'KindLabel'
        */
-      shapeClass: $PropertyDef<'string', 'nullable', 'single'>;
+      kindLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MaxSizeMm'
+       */
+      maxSizeMm: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MinSizeMm'
+       */
+      minSizeMm: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +294,7 @@ export interface SealKind extends $ObjectTypeDefinition {
     };
     rid: 'ri.SealKind';
     status: 'ACTIVE';
-    titleProperty: 'kindId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +304,7 @@ export const SealKind = {
   type: 'object',
   apiName: 'SealKind',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'kindId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SealKind',

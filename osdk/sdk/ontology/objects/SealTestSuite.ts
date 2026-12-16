@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ImpressionSpec } from './ImpressionSpec.js';
+import type { SvgArtifact } from './SvgArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +17,40 @@ import type {
 
 export namespace SealTestSuite {
   export type PropertyKeys =
+    | 'allPassed'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'failCount'
     | 'governanceStatus'
     | 'lastRunAt'
+    | 'ontologyVerificationState'
     | 'passCount'
-    | 'specId'
-    | 'suiteId'
+    | 'repositoryAnchorId'
     | 'suiteName'
     | 'testCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly spec: $SingleLinkAccessor<ImpressionSpec>;
+    readonly validatedArtifacts: SvgArtifact.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AllPassed'
+     */
+    readonly allPassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,6 +63,12 @@ export namespace SealTestSuite {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,21 +96,21 @@ export namespace SealTestSuite {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PassCount'
      */
     readonly passCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpecId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly specId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SuiteId'
-     */
-    readonly suiteId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +156,16 @@ export interface SealTestSuite extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SealTestSuite';
-  primaryKeyApiName: 'suiteId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SealTestSuite.ObjectSet;
     props: SealTestSuite.Props;
     linksType: SealTestSuite.Links;
     strictProps: SealTestSuite.StrictProps;
-    requiredProps: 'suiteId';
+    requiredProps: 'entityId';
     apiName: 'SealTestSuite';
-    description: 'A kotoba.test-compatible test suite covering geometry, SVG output, and fact validation for seal typesetting.';
+    description: 'A registered test suite covering geometry, SVG rendering, and fact validation for the seal engine.';
     displayName: 'Seal Test Suite';
     icon: {
       type: 'blueprint';
@@ -153,18 +174,30 @@ export interface SealTestSuite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      spec: $ObjectMetadata.Link<ImpressionSpec, false>;
+      validatedArtifacts: $ObjectMetadata.Link<SvgArtifact, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'suiteId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AllPassed'
+       */
+      allPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,6 +210,12 @@ export interface SealTestSuite extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,21 +243,21 @@ export interface SealTestSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PassCount'
        */
       passCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecId'
+       *   display name: 'RepositoryAnchorId'
        */
-      specId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SuiteId'
-       */
-      suiteId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +285,7 @@ export interface SealTestSuite extends $ObjectTypeDefinition {
     };
     rid: 'ri.SealTestSuite';
     status: 'ACTIVE';
-    titleProperty: 'suiteId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +295,7 @@ export const SealTestSuite = {
   type: 'object',
   apiName: 'SealTestSuite',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'suiteId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SealTestSuite',

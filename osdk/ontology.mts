@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,177 +34,119 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-inkan under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objSealKind = defineObject({
   apiName: "SealKind",
-  displayName: "Inkan Kind",
-  pluralDisplayName: "Inkan Kinds",
-  description: "A registered seal impression type (e.g. round-vertical, round-corporate, square-1) with its geometric classification and intended use case.",
-  primaryKeyPropertyApiName: "kindId",
-  titlePropertyApiName: "kindId",
+  displayName: "Seal Kind",
+  pluralDisplayName: "Seal Kinds",
+  description: "A registered seal impression type (e.g. round-vertical, round-corporate, square-1) with its geometric constraints and intended use.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    kindId: str(),
-    displayName: str(),
-    shapeClass: str(),
-    hasDoubleBorder: bool(),
-    columnCount: int(),
+    entityId: str(),
+    kindLabel: str(),
+    displayNameJa: str(),
     intendedUse: str(),
-    blueprintId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objImpressionSpec = defineObject({
-  apiName: "ImpressionSpec",
-  displayName: "Impression Specification",
-  pluralDisplayName: "Impression Specifications",
-  description: "A concrete typesetting specification combining a seal kind with text, dimensions, color, and rendering parameters.",
-  primaryKeyPropertyApiName: "specId",
-  titlePropertyApiName: "specId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    specId: str(),
-    primaryText: str(),
-    innerText: str(),
-    dateValue: str(),
-    sizeMm: dbl(),
-    colorHex: str(),
-    borderMm: dbl(),
-    kindId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSealGeometry = defineObject({
-  apiName: "SealGeometry",
-  displayName: "Seal Geometry",
-  pluralDisplayName: "Seal Geometrys",
-  description: "Computed geometric data for a seal impression, produced by the inkan.geometry module independent of any renderer.",
-  primaryKeyPropertyApiName: "geometryId",
-  titlePropertyApiName: "geometryId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    geometryId: str(),
-    outerRadiusMm: dbl(),
-    innerRadiusMm: dbl(),
-    cellCount: int(),
-    cellWidthMm: dbl(),
-    cellHeightMm: dbl(),
-    textPositions: str(),
-    specId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSvgArtifact = defineObject({
-  apiName: "SvgArtifact",
-  displayName: "SVG Output Artifact",
-  pluralDisplayName: "SVG Output Artifacts",
-  description: "A rendered SVG document produced by the inkan.svg module from an impression specification and its geometry.",
-  primaryKeyPropertyApiName: "artifactId",
-  titlePropertyApiName: "artifactId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    artifactId: str(),
-    svgContent: str(),
-    widthPx: int(),
-    heightPx: int(),
-    renderedAt: ts(),
-    rendererVersion: str(),
-    geometryId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSealTestSuite = defineObject({
-  apiName: "SealTestSuite",
-  displayName: "Seal Test Suite",
-  pluralDisplayName: "Seal Test Suites",
-  description: "A kotoba.test-compatible test suite covering geometry, SVG output, and fact validation for seal typesetting.",
-  primaryKeyPropertyApiName: "suiteId",
-  titlePropertyApiName: "suiteId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    suiteId: str(),
-    suiteName: str(),
-    testCount: int(),
-    passCount: int(),
-    failCount: int(),
-    lastRunAt: ts(),
-    specId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isDoubleRing: bool(),
+    minSizeMm: dbl(),
+    maxSizeMm: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -211,50 +156,163 @@ export const objBlueprintRecord = defineObject({
   apiName: "BlueprintRecord",
   displayName: "Blueprint Record",
   pluralDisplayName: "Blueprint Records",
-  description: "A blueprint.edn record classifying the inkan domain within the itonami-lib registry using ISIC Rev.5 codes.",
-  primaryKeyPropertyApiName: "blueprintId",
-  titlePropertyApiName: "blueprintId",
+  description: "A registered blueprint entry linking a domain to its ISIC classification and seal-typesetting metadata.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
+    entityId: str(),
     blueprintId: str(),
     blueprintName: str(),
-    isicCode: str(),
-    domainTag: str(),
+    isicRev5Code: str(),
+    domainSlug: str(),
     registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkKindToSpec = defineLink({
-  apiName: "kindToSpec",
+export const objImpressionSpec = defineObject({
+  apiName: "ImpressionSpec",
+  displayName: "Impression Specification",
+  pluralDisplayName: "Impression Specifications",
+  description: "A concrete impression specification combining a seal kind with text, dimensions, colour, and rendering parameters.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    primaryText: str(),
+    innerText: str(),
+    dateString: str(),
+    sizeMm: dbl(),
+    colorHex: str(),
+    borderMm: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSealGeometry = defineObject({
+  apiName: "SealGeometry",
+  displayName: "Seal Geometry",
+  pluralDisplayName: "Seal Geometrys",
+  description: "Computed geometric parameters for a seal impression, including cell grid, arc paths, and text placement coordinates.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    cellCount: int(),
+    outerRadiusMm: dbl(),
+    innerRadiusMm: dbl(),
+    sideLengthMm: dbl(),
+    textStartAngle: dbl(),
+    textEndAngle: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSvgArtifact = defineObject({
+  apiName: "SvgArtifact",
+  displayName: "SVG Artifact",
+  pluralDisplayName: "SVG Artifacts",
+  description: "A rendered SVG artifact produced from an impression specification, ready for download or embedding.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    svgContent: str(),
+    contentDigest: str(),
+    renderedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSealTestSuite = defineObject({
+  apiName: "SealTestSuite",
+  displayName: "Seal Test Suite",
+  pluralDisplayName: "Seal Test Suites",
+  description: "A registered test suite covering geometry, SVG rendering, and fact validation for the seal engine.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    suiteName: str(),
+    testCount: int(),
+    passCount: int(),
+    failCount: int(),
+    lastRunAt: ts(),
+    allPassed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkSealKindHasImpressionSpec = defineLink({
+  apiName: "sealKindHasImpressionSpec",
   one: {
     object: objSealKind,
     metadata: {
-      apiName: "specifications",
-      displayName: "specifications",
-      pluralDisplayName: "specifications",
+      apiName: "impressionSpecs",
+      displayName: "impressionSpecs",
+      pluralDisplayName: "impressionSpecs",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objImpressionSpec,
     metadata: {
-      apiName: "kind",
-      displayName: "kind",
-      pluralDisplayName: "kind",
+      apiName: "sealKind",
+      displayName: "sealKind",
+      pluralDisplayName: "sealKind",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "kindId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSpecToGeometry = defineLink({
-  apiName: "specToGeometry",
+export const linkImpressionSpecHasGeometry = defineLink({
+  apiName: "impressionSpecHasGeometry",
   one: {
     object: objImpressionSpec,
     metadata: {
@@ -267,171 +325,141 @@ export const linkSpecToGeometry = defineLink({
   toMany: {
     object: objSealGeometry,
     metadata: {
-      apiName: "spec",
-      displayName: "spec",
-      pluralDisplayName: "spec",
+      apiName: "impressionSpec",
+      displayName: "impressionSpec",
+      pluralDisplayName: "impressionSpec",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "specId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkGeometryToArtifact = defineLink({
-  apiName: "geometryToArtifact",
+export const linkImpressionSpecRendersSvg = defineLink({
+  apiName: "impressionSpecRendersSvg",
   one: {
-    object: objSealGeometry,
+    object: objImpressionSpec,
     metadata: {
-      apiName: "artifacts",
-      displayName: "artifacts",
-      pluralDisplayName: "artifacts",
+      apiName: "svgArtifacts",
+      displayName: "svgArtifacts",
+      pluralDisplayName: "svgArtifacts",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSvgArtifact,
     metadata: {
-      apiName: "geometry",
-      displayName: "geometry",
-      pluralDisplayName: "geometry",
+      apiName: "impressionSpec",
+      displayName: "impressionSpec",
+      pluralDisplayName: "impressionSpec",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "geometryId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSpecToTestSuite = defineLink({
-  apiName: "specToTestSuite",
-  one: {
-    object: objImpressionSpec,
-    metadata: {
-      apiName: "testSuites",
-      displayName: "testSuites",
-      pluralDisplayName: "testSuites",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSealTestSuite,
-    metadata: {
-      apiName: "spec",
-      displayName: "spec",
-      pluralDisplayName: "spec",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "specId",
-});
-
-export const linkBlueprintToKind = defineLink({
-  apiName: "blueprintToKind",
+export const linkBlueprintRecordCoversSealKind = defineLink({
+  apiName: "blueprintRecordCoversSealKind",
   one: {
     object: objBlueprintRecord,
     metadata: {
-      apiName: "registeredKinds",
-      displayName: "registeredKinds",
-      pluralDisplayName: "registeredKinds",
+      apiName: "sealKinds",
+      displayName: "sealKinds",
+      pluralDisplayName: "sealKinds",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSealKind,
     metadata: {
-      apiName: "blueprint",
-      displayName: "blueprint",
-      pluralDisplayName: "blueprint",
+      apiName: "blueprintRecord",
+      displayName: "blueprintRecord",
+      pluralDisplayName: "blueprintRecord",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "blueprintId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSealTestSuiteValidatesSvg = defineLink({
+  apiName: "sealTestSuiteValidatesSvg",
+  one: {
+    object: objSealTestSuite,
+    metadata: {
+      apiName: "validatedArtifacts",
+      displayName: "validatedArtifacts",
+      pluralDisplayName: "validatedArtifacts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSvgArtifact,
+    metadata: {
+      apiName: "sealTestSuite",
+      displayName: "sealTestSuite",
+      pluralDisplayName: "sealTestSuite",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "inkanSealTypesettingToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "inkanSealTypesettingGovernedRecords",
+      displayName: "inkanSealTypesettingGovernedRecords",
+      pluralDisplayName: "inkanSealTypesettingGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSealKind,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "inkanSealTypesettingToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "inkanSealTypesettingDomainItems",
+      displayName: "inkanSealTypesettingDomainItems",
+      pluralDisplayName: "inkanSealTypesettingDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSealKind,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterSealKind = defineCreateObjectAction({
   objectType: objSealKind,
   apiName: "register-seal-kind",
   displayName: "Register Seal Kind",
-  description: "Register a new seal impression kind with its shape class, border configuration, and intended use case.",
+  description: "Register a new seal impression type with its geometric constraints, intended use, and size bounds.",
   status: "active",
   parameterConfiguration: {
-    kindId: reqStr(),
-    displayName: reqStr(),
-    shapeClass: reqStr(),
-    hasDoubleBorder: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCreateImpressionSpec = defineCreateObjectAction({
-  objectType: objImpressionSpec,
-  apiName: "create-impression-spec",
-  displayName: "Create Impression Specification",
-  description: "Create a new impression specification by selecting a seal kind and providing text, dimensions, and rendering parameters.",
-  status: "active",
-  parameterConfiguration: {
-    specId: reqStr(),
-    primaryText: reqStr(),
-    innerText: reqStr(),
-    dateValue: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionComputeSealGeometry = defineCreateObjectAction({
-  objectType: objSealGeometry,
-  apiName: "compute-seal-geometry",
-  displayName: "Compute Seal Geometry",
-  description: "Trigger geometry computation for an impression specification, producing cell layout and text positions.",
-  status: "active",
-  parameterConfiguration: {
-    geometryId: reqStr(),
-    outerRadiusMm: reqDbl(),
-    innerRadiusMm: reqDbl(),
-    cellCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRenderSvgArtifact = defineCreateObjectAction({
-  objectType: objSvgArtifact,
-  apiName: "render-svg-artifact",
-  displayName: "Render SVG Artifact",
-  description: "Render a seal impression specification into an SVG document using the computed geometry.",
-  status: "active",
-  parameterConfiguration: {
-    artifactId: reqStr(),
-    svgContent: reqStr(),
-    widthPx: reqInt(),
-    heightPx: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRunTestSuite = defineCreateObjectAction({
-  objectType: objSealTestSuite,
-  apiName: "run-test-suite",
-  displayName: "Run Test Suite",
-  description: "Execute a kotoba.test suite against the current geometry and SVG modules, updating pass/fail counts.",
-  status: "active",
-  parameterConfiguration: {
-    suiteId: reqStr(),
-    suiteName: reqStr(),
-    testCount: reqInt(),
-    passCount: reqInt(),
+    entityId: reqStr(),
+    kindLabel: reqStr(),
+    displayNameJa: reqStr(),
+    intendedUse: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -444,13 +472,89 @@ export const actionRegisterBlueprint = defineCreateObjectAction({
   objectType: objBlueprintRecord,
   apiName: "register-blueprint",
   displayName: "Register Blueprint",
-  description: "Register or update a blueprint.edn record with ISIC Rev.5 classification for the itonami-lib registry.",
+  description: "Register a domain blueprint with ISIC Rev.5 classification and seal-typesetting metadata.",
   status: "active",
   parameterConfiguration: {
+    entityId: reqStr(),
     blueprintId: reqStr(),
     blueprintName: reqStr(),
-    isicCode: reqStr(),
-    domainTag: reqStr(),
+    isicRev5Code: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCreateImpressionSpec = defineCreateObjectAction({
+  objectType: objImpressionSpec,
+  apiName: "create-impression-spec",
+  displayName: "Create Impression Specification",
+  description: "Create a new impression specification combining seal kind, text content, dimensions, and rendering parameters.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    primaryText: reqStr(),
+    innerText: reqStr(),
+    dateString: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionComputeSealGeometry = defineCreateObjectAction({
+  objectType: objSealGeometry,
+  apiName: "compute-seal-geometry",
+  displayName: "Compute Seal Geometry",
+  description: "Compute geometric parameters (cell grid, arc paths, text placement) for a given impression specification.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    cellCount: reqInt(),
+    outerRadiusMm: reqDbl(),
+    innerRadiusMm: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRenderSvgArtifact = defineCreateObjectAction({
+  objectType: objSvgArtifact,
+  apiName: "render-svg-artifact",
+  displayName: "Render SVG Artifact",
+  description: "Render an impression specification into an SVG artifact with content digest for integrity verification.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    svgContent: reqStr(),
+    contentDigest: reqStr(),
+    renderedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRunTestSuite = defineCreateObjectAction({
+  objectType: objSealTestSuite,
+  apiName: "run-test-suite",
+  displayName: "Run Test Suite",
+  description: "Execute a seal test suite against geometry, SVG rendering, and fact validation, updating pass/fail counts.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    suiteName: reqStr(),
+    testCount: reqInt(),
+    passCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

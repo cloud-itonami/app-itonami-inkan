@@ -2,7 +2,7 @@
   "actionTypes": {
     "compute-seal-geometry": {
       "apiName": "compute-seal-geometry",
-      "description": "Trigger geometry computation for an impression specification, producing cell layout and text positions.",
+      "description": "Compute geometric parameters (cell grid, arc paths, text placement) for a given impression specification.",
       "displayName": "Compute Seal Geometry",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "cellCount": {
           "dataType": {
             "type": "integer"
@@ -18,24 +27,6 @@
           "description": "",
           "displayName": "CellCount",
           "required": true,
-          "typeClasses": []
-        },
-        "cellHeightMm": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "CellHeightMm",
-          "required": false,
-          "typeClasses": []
-        },
-        "cellWidthMm": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "CellWidthMm",
-          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -53,6 +44,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -82,15 +82,6 @@
               }
             }
           }
-        },
-        "geometryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GeometryId",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -136,6 +127,15 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "outerRadiusMm": {
           "dataType": {
             "type": "double"
@@ -145,21 +145,39 @@
           "required": true,
           "typeClasses": []
         },
-        "specId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SpecId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "textPositions": {
+        "sideLengthMm": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "TextPositions",
+          "displayName": "SideLengthMm",
+          "required": false,
+          "typeClasses": []
+        },
+        "textEndAngle": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TextEndAngle",
+          "required": false,
+          "typeClasses": []
+        },
+        "textStartAngle": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TextStartAngle",
           "required": false,
           "typeClasses": []
         },
@@ -187,7 +205,7 @@
     },
     "create-impression-spec": {
       "apiName": "create-impression-spec",
-      "description": "Create a new impression specification by selecting a seal kind and providing text, dimensions, and rendering parameters.",
+      "description": "Create a new impression specification combining seal kind, text content, dimensions, and rendering parameters.",
       "displayName": "Create Impression Specification",
       "operations": [
         {
@@ -202,6 +220,15 @@
           },
           "description": "",
           "displayName": "BorderMm",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -223,12 +250,12 @@
           "required": true,
           "typeClasses": []
         },
-        "dateValue": {
+        "dateString": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DateValue",
+          "displayName": "DateString",
           "required": true,
           "typeClasses": []
         },
@@ -238,6 +265,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -312,12 +348,12 @@
           "required": true,
           "typeClasses": []
         },
-        "kindId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "KindId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -330,6 +366,15 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "sizeMm": {
           "dataType": {
             "type": "double"
@@ -337,15 +382,6 @@
           "description": "",
           "displayName": "SizeMm",
           "required": false,
-          "typeClasses": []
-        },
-        "specId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SpecId",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -372,7 +408,7 @@
     },
     "register-blueprint": {
       "apiName": "register-blueprint",
-      "description": "Register or update a blueprint.edn record with ISIC Rev.5 classification for the itonami-lib registry.",
+      "description": "Register a domain blueprint with ISIC Rev.5 classification and seal-typesetting metadata.",
       "displayName": "Register Blueprint",
       "operations": [
         {
@@ -399,6 +435,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -408,13 +453,13 @@
           "required": true,
           "typeClasses": []
         },
-        "domainTag": {
+        "domainSlug": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DomainTag",
-          "required": true,
+          "displayName": "DomainSlug",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -423,6 +468,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -488,13 +542,22 @@
             }
           }
         },
-        "isicCode": {
+        "isicRev5Code": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IsicCode",
+          "displayName": "IsicRev5Code",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "registeredAt": {
@@ -503,6 +566,15 @@
           },
           "description": "",
           "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -530,7 +602,7 @@
     },
     "register-seal-kind": {
       "apiName": "register-seal-kind",
-      "description": "Register a new seal impression kind with its shape class, border configuration, and intended use case.",
+      "description": "Register a new seal impression type with its geometric constraints, intended use, and size bounds.",
       "displayName": "Register Seal Kind",
       "operations": [
         {
@@ -539,21 +611,12 @@
         }
       ],
       "parameters": {
-        "blueprintId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BlueprintId",
-          "required": false,
-          "typeClasses": []
-        },
-        "columnCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ColumnCount",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -566,12 +629,12 @@
           "required": true,
           "typeClasses": []
         },
-        "displayName": {
+        "displayNameJa": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DisplayName",
+          "displayName": "DisplayNameJa",
           "required": true,
           "typeClasses": []
         },
@@ -581,6 +644,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -646,40 +718,67 @@
             }
           }
         },
-        "hasDoubleBorder": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "HasDoubleBorder",
-          "required": true,
-          "typeClasses": []
-        },
         "intendedUse": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "IntendedUse",
+          "required": true,
+          "typeClasses": []
+        },
+        "isDoubleRing": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsDoubleRing",
           "required": false,
           "typeClasses": []
         },
-        "kindId": {
+        "kindLabel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "KindId",
+          "displayName": "KindLabel",
           "required": true,
           "typeClasses": []
         },
-        "shapeClass": {
+        "maxSizeMm": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MaxSizeMm",
+          "required": false,
+          "typeClasses": []
+        },
+        "minSizeMm": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MinSizeMm",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShapeClass",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -706,7 +805,7 @@
     },
     "render-svg-artifact": {
       "apiName": "render-svg-artifact",
-      "description": "Render a seal impression specification into an SVG document using the computed geometry.",
+      "description": "Render an impression specification into an SVG artifact with content digest for integrity verification.",
       "displayName": "Render SVG Artifact",
       "operations": [
         {
@@ -715,12 +814,21 @@
         }
       ],
       "parameters": {
-        "artifactId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentDigest",
           "required": true,
           "typeClasses": []
         },
@@ -739,6 +847,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -768,15 +885,6 @@
               }
             }
           }
-        },
-        "geometryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GeometryId",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -813,13 +921,13 @@
             }
           }
         },
-        "heightPx": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "HeightPx",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "renderedAt": {
@@ -828,15 +936,15 @@
           },
           "description": "",
           "displayName": "RenderedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "rendererVersion": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RendererVersion",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -866,15 +974,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "widthPx": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "WidthPx",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.render-svg-artifact",
@@ -882,7 +981,7 @@
     },
     "run-test-suite": {
       "apiName": "run-test-suite",
-      "description": "Execute a kotoba.test suite against the current geometry and SVG modules, updating pass/fail counts.",
+      "description": "Execute a seal test suite against geometry, SVG rendering, and fact validation, updating pass/fail counts.",
       "displayName": "Run Test Suite",
       "operations": [
         {
@@ -891,6 +990,24 @@
         }
       ],
       "parameters": {
+        "allPassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AllPassed",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -906,6 +1023,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -989,6 +1115,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "passCount": {
           "dataType": {
             "type": "integer"
@@ -998,22 +1133,13 @@
           "required": true,
           "typeClasses": []
         },
-        "specId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SpecId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
-          "typeClasses": []
-        },
-        "suiteId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SuiteId",
-          "required": true,
           "typeClasses": []
         },
         "suiteName": {
@@ -1059,117 +1185,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-inkan under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BlueprintRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1178,10 +1296,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "registeredKinds",
+          "apiName": "sealKinds",
           "cardinality": "MANY",
-          "displayName": "registeredKinds",
-          "linkTypeRid": "ri.BlueprintRecord.blueprint-to-kind.SealKind",
+          "displayName": "sealKinds",
+          "linkTypeRid": "ri.BlueprintRecord.blueprint-record-covers-seal-kind.SealKind",
           "objectTypeApiName": "SealKind",
           "status": "ACTIVE"
         }
@@ -1190,7 +1308,7 @@
         "aliases": [],
         "apiName": "BlueprintRecord",
         "datasources": [],
-        "description": "A blueprint.edn record classifying the inkan domain within the itonami-lib registry using ISIC Rev.5 codes.",
+        "description": "A registered blueprint entry linking a domain to its ISIC classification and seal-typesetting metadata.",
         "displayName": "Blueprint Record",
         "icon": {
           "color": "#2D72D2",
@@ -1198,7 +1316,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "blueprintId",
+        "primaryKey": "entityId",
         "properties": {
           "blueprintId": {
             "dataType": {
@@ -1224,6 +1342,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BlueprintRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1236,12 +1366,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "domainTag": {
+          "domainSlug": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DomainTag",
-            "rid": "ri.BlueprintRecord.domainTag",
+            "displayName": "DomainSlug",
+            "rid": "ri.BlueprintRecord.domainSlug",
             "status": {
               "type": "active"
             },
@@ -1254,6 +1384,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.BlueprintRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.BlueprintRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1284,12 +1426,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isicCode": {
+          "isicRev5Code": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IsicCode",
-            "rid": "ri.BlueprintRecord.isicCode",
+            "displayName": "IsicRev5Code",
+            "rid": "ri.BlueprintRecord.isicRev5Code",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BlueprintRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1302,6 +1456,18 @@
             },
             "displayName": "RegisteredAt",
             "rid": "ri.BlueprintRecord.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BlueprintRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1335,14 +1501,14 @@
         },
         "rid": "ri.BlueprintRecord",
         "status": "ACTIVE",
-        "titleProperty": "blueprintId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ImpressionSpec": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1351,11 +1517,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "kind",
+          "apiName": "sealKind",
           "cardinality": "ONE",
-          "displayName": "kind",
-          "foreignKeyPropertyApiName": "kindId",
-          "linkTypeRid": "ri.SealKind.kind-to-spec.ImpressionSpec",
+          "displayName": "sealKind",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SealKind.seal-kind-has-impression-spec.ImpressionSpec",
           "objectTypeApiName": "SealKind",
           "status": "ACTIVE"
         },
@@ -1363,16 +1529,16 @@
           "apiName": "geometries",
           "cardinality": "MANY",
           "displayName": "geometries",
-          "linkTypeRid": "ri.ImpressionSpec.spec-to-geometry.SealGeometry",
+          "linkTypeRid": "ri.ImpressionSpec.impression-spec-has-geometry.SealGeometry",
           "objectTypeApiName": "SealGeometry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "testSuites",
+          "apiName": "svgArtifacts",
           "cardinality": "MANY",
-          "displayName": "testSuites",
-          "linkTypeRid": "ri.ImpressionSpec.spec-to-test-suite.SealTestSuite",
-          "objectTypeApiName": "SealTestSuite",
+          "displayName": "svgArtifacts",
+          "linkTypeRid": "ri.ImpressionSpec.impression-spec-renders-svg.SvgArtifact",
+          "objectTypeApiName": "SvgArtifact",
           "status": "ACTIVE"
         }
       ],
@@ -1380,7 +1546,7 @@
         "aliases": [],
         "apiName": "ImpressionSpec",
         "datasources": [],
-        "description": "A concrete typesetting specification combining a seal kind with text, dimensions, color, and rendering parameters.",
+        "description": "A concrete impression specification combining a seal kind with text, dimensions, colour, and rendering parameters.",
         "displayName": "Impression Specification",
         "icon": {
           "color": "#2D72D2",
@@ -1388,7 +1554,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "specId",
+        "primaryKey": "entityId",
         "properties": {
           "borderMm": {
             "dataType": {
@@ -1396,6 +1562,18 @@
             },
             "displayName": "BorderMm",
             "rid": "ri.ImpressionSpec.borderMm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ImpressionSpec.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1426,12 +1604,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dateValue": {
+          "dateString": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DateValue",
-            "rid": "ri.ImpressionSpec.dateValue",
+            "displayName": "DateString",
+            "rid": "ri.ImpressionSpec.dateString",
             "status": {
               "type": "active"
             },
@@ -1444,6 +1622,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ImpressionSpec.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ImpressionSpec.entityId",
             "status": {
               "type": "active"
             },
@@ -1486,12 +1676,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kindId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "KindId",
-            "rid": "ri.ImpressionSpec.kindId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ImpressionSpec.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1510,24 +1700,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sizeMm": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "SizeMm",
-            "rid": "ri.ImpressionSpec.sizeMm",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ImpressionSpec.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "specId": {
+          "sizeMm": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "SpecId",
-            "rid": "ri.ImpressionSpec.specId",
+            "displayName": "SizeMm",
+            "rid": "ri.ImpressionSpec.sizeMm",
             "status": {
               "type": "active"
             },
@@ -1561,14 +1751,14 @@
         },
         "rid": "ri.ImpressionSpec",
         "status": "ACTIVE",
-        "titleProperty": "specId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SealGeometry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1577,20 +1767,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "spec",
+          "apiName": "impressionSpec",
           "cardinality": "ONE",
-          "displayName": "spec",
-          "foreignKeyPropertyApiName": "specId",
-          "linkTypeRid": "ri.ImpressionSpec.spec-to-geometry.SealGeometry",
+          "displayName": "impressionSpec",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ImpressionSpec.impression-spec-has-geometry.SealGeometry",
           "objectTypeApiName": "ImpressionSpec",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "artifacts",
-          "cardinality": "MANY",
-          "displayName": "artifacts",
-          "linkTypeRid": "ri.SealGeometry.geometry-to-artifact.SvgArtifact",
-          "objectTypeApiName": "SvgArtifact",
           "status": "ACTIVE"
         }
       ],
@@ -1598,7 +1780,7 @@
         "aliases": [],
         "apiName": "SealGeometry",
         "datasources": [],
-        "description": "Computed geometric data for a seal impression, produced by the inkan.geometry module independent of any renderer.",
+        "description": "Computed geometric parameters for a seal impression, including cell grid, arc paths, and text placement coordinates.",
         "displayName": "Seal Geometry",
         "icon": {
           "color": "#2D72D2",
@@ -1606,38 +1788,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "geometryId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SealGeometry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "cellCount": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "CellCount",
             "rid": "ri.SealGeometry.cellCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "cellHeightMm": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "CellHeightMm",
-            "rid": "ri.SealGeometry.cellHeightMm",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "cellWidthMm": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "CellWidthMm",
-            "rid": "ri.SealGeometry.cellWidthMm",
             "status": {
               "type": "active"
             },
@@ -1668,24 +1838,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.SealGeometry.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.SealGeometry.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "geometryId": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GeometryId",
-            "rid": "ri.SealGeometry.geometryId",
+            "displayName": "ExecutionMode",
+            "rid": "ri.SealGeometry.executionMode",
             "status": {
               "type": "active"
             },
@@ -1716,6 +1886,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SealGeometry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "outerRadiusMm": {
             "dataType": {
               "type": "double"
@@ -1728,24 +1910,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "specId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SpecId",
-            "rid": "ri.SealGeometry.specId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SealGeometry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "textPositions": {
+          "sideLengthMm": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "TextPositions",
-            "rid": "ri.SealGeometry.textPositions",
+            "displayName": "SideLengthMm",
+            "rid": "ri.SealGeometry.sideLengthMm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "textEndAngle": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TextEndAngle",
+            "rid": "ri.SealGeometry.textEndAngle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "textStartAngle": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TextStartAngle",
+            "rid": "ri.SealGeometry.textStartAngle",
             "status": {
               "type": "active"
             },
@@ -1779,14 +1985,14 @@
         },
         "rid": "ri.SealGeometry",
         "status": "ACTIVE",
-        "titleProperty": "geometryId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SealKind": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1795,20 +2001,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "specifications",
+          "apiName": "impressionSpecs",
           "cardinality": "MANY",
-          "displayName": "specifications",
-          "linkTypeRid": "ri.SealKind.kind-to-spec.ImpressionSpec",
+          "displayName": "impressionSpecs",
+          "linkTypeRid": "ri.SealKind.seal-kind-has-impression-spec.ImpressionSpec",
           "objectTypeApiName": "ImpressionSpec",
           "status": "ACTIVE"
         },
         {
-          "apiName": "blueprint",
+          "apiName": "blueprintRecord",
           "cardinality": "ONE",
-          "displayName": "blueprint",
-          "foreignKeyPropertyApiName": "blueprintId",
-          "linkTypeRid": "ri.BlueprintRecord.blueprint-to-kind.SealKind",
+          "displayName": "blueprintRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BlueprintRecord.blueprint-record-covers-seal-kind.SealKind",
           "objectTypeApiName": "BlueprintRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.inkan-seal-typesetting-to-repository-anchor.SealKind",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.inkan-seal-typesetting-to-canonical-parent.SealKind",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1816,34 +2040,22 @@
         "aliases": [],
         "apiName": "SealKind",
         "datasources": [],
-        "description": "A registered seal impression type (e.g. round-vertical, round-corporate, square-1) with its geometric classification and intended use case.",
-        "displayName": "Inkan Kind",
+        "description": "A registered seal impression type (e.g. round-vertical, round-corporate, square-1) with its geometric constraints and intended use.",
+        "displayName": "Seal Kind",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "kindId",
+        "primaryKey": "entityId",
         "properties": {
-          "blueprintId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BlueprintId",
-            "rid": "ri.SealKind.blueprintId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "columnCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ColumnCount",
-            "rid": "ri.SealKind.columnCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SealKind.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1862,12 +2074,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "displayName": {
+          "displayNameJa": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DisplayName",
-            "rid": "ri.SealKind.displayName",
+            "displayName": "DisplayNameJa",
+            "rid": "ri.SealKind.displayNameJa",
             "status": {
               "type": "active"
             },
@@ -1880,6 +2092,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SealKind.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SealKind.entityId",
             "status": {
               "type": "active"
             },
@@ -1910,18 +2134,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasDoubleBorder": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "HasDoubleBorder",
-            "rid": "ri.SealKind.hasDoubleBorder",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "intendedUse": {
             "dataType": {
               "type": "string"
@@ -1934,24 +2146,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kindId": {
+          "isDoubleRing": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "KindId",
-            "rid": "ri.SealKind.kindId",
+            "displayName": "IsDoubleRing",
+            "rid": "ri.SealKind.isDoubleRing",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shapeClass": {
+          "kindLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShapeClass",
-            "rid": "ri.SealKind.shapeClass",
+            "displayName": "KindLabel",
+            "rid": "ri.SealKind.kindLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maxSizeMm": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MaxSizeMm",
+            "rid": "ri.SealKind.maxSizeMm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "minSizeMm": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MinSizeMm",
+            "rid": "ri.SealKind.minSizeMm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SealKind.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SealKind.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1985,14 +2245,14 @@
         },
         "rid": "ri.SealKind",
         "status": "ACTIVE",
-        "titleProperty": "kindId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SealTestSuite": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2001,12 +2261,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "spec",
-          "cardinality": "ONE",
-          "displayName": "spec",
-          "foreignKeyPropertyApiName": "specId",
-          "linkTypeRid": "ri.ImpressionSpec.spec-to-test-suite.SealTestSuite",
-          "objectTypeApiName": "ImpressionSpec",
+          "apiName": "validatedArtifacts",
+          "cardinality": "MANY",
+          "displayName": "validatedArtifacts",
+          "linkTypeRid": "ri.SealTestSuite.seal-test-suite-validates-svg.SvgArtifact",
+          "objectTypeApiName": "SvgArtifact",
           "status": "ACTIVE"
         }
       ],
@@ -2014,7 +2273,7 @@
         "aliases": [],
         "apiName": "SealTestSuite",
         "datasources": [],
-        "description": "A kotoba.test-compatible test suite covering geometry, SVG output, and fact validation for seal typesetting.",
+        "description": "A registered test suite covering geometry, SVG rendering, and fact validation for the seal engine.",
         "displayName": "Seal Test Suite",
         "icon": {
           "color": "#2D72D2",
@@ -2022,8 +2281,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "suiteId",
+        "primaryKey": "entityId",
         "properties": {
+          "allPassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AllPassed",
+            "rid": "ri.SealTestSuite.allPassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SealTestSuite.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2042,6 +2325,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SealTestSuite.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SealTestSuite.entityId",
             "status": {
               "type": "active"
             },
@@ -2096,6 +2391,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SealTestSuite.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "passCount": {
             "dataType": {
               "type": "integer"
@@ -2108,24 +2415,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "specId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SpecId",
-            "rid": "ri.SealTestSuite.specId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "suiteId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SuiteId",
-            "rid": "ri.SealTestSuite.suiteId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SealTestSuite.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2183,14 +2478,14 @@
         },
         "rid": "ri.SealTestSuite",
         "status": "ACTIVE",
-        "titleProperty": "suiteId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SvgArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2199,12 +2494,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "geometry",
+          "apiName": "impressionSpec",
           "cardinality": "ONE",
-          "displayName": "geometry",
-          "foreignKeyPropertyApiName": "geometryId",
-          "linkTypeRid": "ri.SealGeometry.geometry-to-artifact.SvgArtifact",
-          "objectTypeApiName": "SealGeometry",
+          "displayName": "impressionSpec",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ImpressionSpec.impression-spec-renders-svg.SvgArtifact",
+          "objectTypeApiName": "ImpressionSpec",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sealTestSuite",
+          "cardinality": "ONE",
+          "displayName": "sealTestSuite",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SealTestSuite.seal-test-suite-validates-svg.SvgArtifact",
+          "objectTypeApiName": "SealTestSuite",
           "status": "ACTIVE"
         }
       ],
@@ -2212,22 +2516,34 @@
         "aliases": [],
         "apiName": "SvgArtifact",
         "datasources": [],
-        "description": "A rendered SVG document produced by the inkan.svg module from an impression specification and its geometry.",
-        "displayName": "SVG Output Artifact",
+        "description": "A rendered SVG artifact produced from an impression specification, ready for download or embedding.",
+        "displayName": "SVG Artifact",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "artifactId",
+        "primaryKey": "entityId",
         "properties": {
-          "artifactId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactId",
-            "rid": "ri.SvgArtifact.artifactId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SvgArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentDigest",
+            "rid": "ri.SvgArtifact.contentDigest",
             "status": {
               "type": "active"
             },
@@ -2258,24 +2574,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.SvgArtifact.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.SvgArtifact.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "geometryId": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GeometryId",
-            "rid": "ri.SvgArtifact.geometryId",
+            "displayName": "ExecutionMode",
+            "rid": "ri.SvgArtifact.executionMode",
             "status": {
               "type": "active"
             },
@@ -2294,12 +2610,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "heightPx": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "HeightPx",
-            "rid": "ri.SvgArtifact.heightPx",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SvgArtifact.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2318,12 +2634,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rendererVersion": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RendererVersion",
-            "rid": "ri.SvgArtifact.rendererVersion",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SvgArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2365,13 +2681,70 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "widthPx": {
+          }
+        },
+        "rid": "ri.SvgArtifact",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "inkanSealTypesettingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "inkanSealTypesettingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.inkan-seal-typesetting-to-repository-anchor.SealKind",
+          "objectTypeApiName": "SealKind",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "WidthPx",
-            "rid": "ri.SvgArtifact.widthPx",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -2379,59 +2752,112 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.SvgArtifact",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "artifactId"
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "inkanSealTypesettingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "inkanSealTypesettingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.inkan-seal-typesetting-to-canonical-parent.SealKind",
+          "objectTypeApiName": "SealKind",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiInkan",
-    "description": "Ontology for Japanese seal impression (inkan) typesetting, covering seal kinds, impression rendering, dimensional specs, and SVG output artifacts.",
+    "description": "Ontology for the inkan seal-impression typesetting engine, governing seal kinds, blueprints, impression specifications, geometry, SVG artifacts, and test suites.",
     "displayName": "Inkan Seal Impression Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-inkan-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

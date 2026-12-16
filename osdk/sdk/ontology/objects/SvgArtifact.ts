@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SealGeometry } from './SealGeometry.js';
+import type { ImpressionSpec } from './ImpressionSpec.js';
+import type { SealTestSuite } from './SealTestSuite.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +18,38 @@ import type {
 
 export namespace SvgArtifact {
   export type PropertyKeys =
-    | 'artifactId'
+    | 'canonicalTargetId'
+    | 'contentDigest'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'geometryId'
     | 'governanceStatus'
-    | 'heightPx'
+    | 'ontologyVerificationState'
     | 'renderedAt'
-    | 'rendererVersion'
+    | 'repositoryAnchorId'
     | 'svgContent'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'widthPx';
+    | 'validationDigest';
 
   export interface Links {
-    readonly geometry: $SingleLinkAccessor<SealGeometry>;
+    readonly impressionSpec: $SingleLinkAccessor<ImpressionSpec>;
+    readonly sealTestSuite: $SingleLinkAccessor<SealTestSuite>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly artifactId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentDigest'
+     */
+    readonly contentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +65,15 @@ export namespace SvgArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'GeometryId'
+     *   display name: 'ExecutionMode'
      */
-    readonly geometryId: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +83,9 @@ export namespace SvgArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'HeightPx'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly heightPx: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +95,9 @@ export namespace SvgArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'RendererVersion'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly rendererVersion: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,12 +116,6 @@ export namespace SvgArtifact {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WidthPx'
-     */
-    readonly widthPx: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -135,17 +137,17 @@ export interface SvgArtifact extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SvgArtifact';
-  primaryKeyApiName: 'artifactId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SvgArtifact.ObjectSet;
     props: SvgArtifact.Props;
     linksType: SvgArtifact.Links;
     strictProps: SvgArtifact.StrictProps;
-    requiredProps: 'artifactId';
+    requiredProps: 'entityId';
     apiName: 'SvgArtifact';
-    description: 'A rendered SVG document produced by the inkan.svg module from an impression specification and its geometry.';
-    displayName: 'SVG Output Artifact';
+    description: 'A rendered SVG artifact produced from an impression specification, ready for download or embedding.';
+    displayName: 'SVG Artifact';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +155,31 @@ export interface SvgArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      geometry: $ObjectMetadata.Link<SealGeometry, false>;
+      impressionSpec: $ObjectMetadata.Link<ImpressionSpec, false>;
+      sealTestSuite: $ObjectMetadata.Link<SealTestSuite, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'artifactId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactId'
+       *   display name: 'CanonicalTargetId'
        */
-      artifactId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentDigest'
+       */
+      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +195,15 @@ export interface SvgArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GeometryId'
+       *   display name: 'ExecutionMode'
        */
-      geometryId: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +213,9 @@ export interface SvgArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HeightPx'
+       *   display name: 'OntologyVerificationState'
        */
-      heightPx: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,9 +225,9 @@ export interface SvgArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RendererVersion'
+       *   display name: 'RepositoryAnchorId'
        */
-      rendererVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,16 +246,10 @@ export interface SvgArtifact extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WidthPx'
-       */
-      widthPx: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.SvgArtifact';
     status: 'ACTIVE';
-    titleProperty: 'artifactId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +259,7 @@ export const SvgArtifact = {
   type: 'object',
   apiName: 'SvgArtifact',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'artifactId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SvgArtifact',
