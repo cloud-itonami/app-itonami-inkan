@@ -99,11 +99,60 @@
     (js/setTimeout #(.revokeObjectURL js/URL url) 2000)
     (status! "SVG を保存しました（文字はアウトライン化していないため、閲覧側の書体に依存します）")))
 
-(defn- save-png! []
+(def ^:private system-font "serif")
+
+(defn- write-png! [spec]
+  (download! (.toDataURL (rasterise! spec) "image/png") (str (base-name spec) ".png"))
+  (status! "PNG を保存しました（背景は透過、1024px 四方）"))
+
+(defn- save-png!
+  "**書体が載る前に canvas に描くと別の書体で焼き込まれる。** SVG は後から書体が
+  来れば描き直るが、canvas は一発勝負なので、読み込んだ書体のときは待つ。
+  端末の明朝なら待つものは無い。"
+  []
   (let [spec (current-spec)
-        canvas (rasterise! spec)]
-    (download! (.toDataURL canvas "image/png") (str (base-name spec) ".png"))
-    (status! "PNG を保存しました（背景は透過、1024px 四方）")))
+        font (:font-family spec)]
+    (if (= system-font font)
+      (write-png! spec)
+      (do
+        (status! "書体を読み込んでいます…")
+        (-> (.load (.-fonts js/document) (str "32px '" font "'")
+                   (str (:text spec) (:inner-text spec) (:date spec)))
+            (.then (fn [_] (write-png! spec)))
+            (.catch (fn [_]
+                      (status! "書体を読み込めなかったので PNG を保存していません。「端末の明朝」を選ぶと保存できます。"))))))))
+
+;; ---------------------------------------------------------------- fonts
+
+(defn- web-fonts-selectable!
+  "Google Fonts の書体を選べるかどうか。読み込む前は選べない —— 選べてしまうと、
+  書体名だけ変わって字は端末の明朝のまま、という表示になる。"
+  [on?]
+  ;; `select.options` には forEach が無い。NodeList で取る。
+  (.forEach (.querySelectorAll js/document "#f-font option")
+            (fn [o] (when-not (= system-font (.-value o))
+                      (set! (.-disabled o) (not on?))))))
+
+(defn- load-fonts!
+  "ボタンが押されたときだけ呼ぶ。このページが外へ接続する唯一の場所。"
+  []
+  (let [button (.querySelector js/document "[data-act='load-fonts']")
+        link (.createElement js/document "link")]
+    (set! (.-disabled button) true)
+    (status! "Google Fonts に接続しています…")
+    (set! (.-rel link) "stylesheet")
+    (set! (.-referrerPolicy link) "no-referrer")
+    (set! (.-onload link)
+          (fn [_]
+            (web-fonts-selectable! true)
+            (status! "5書体を選べるようになりました。「書体」で選んでください。")))
+    (set! (.-onerror link)
+          (fn [_]
+            (.remove link)
+            (set! (.-disabled button) false)
+            (status! "Google Fonts に接続できませんでした。端末の明朝で続けられます。")))
+    (set! (.-href link) (.getAttribute button "data-href"))
+    (.appendChild (.-head js/document) link)))
 
 ;; ---------------------------------------------------------------- wiring
 
@@ -125,18 +174,13 @@
       (.addEventListener node "change" (fn [_] (render-svg!)))))
   (on-act! "save-svg" save-svg!)
   (on-act! "save-png" save-png!)
+  (on-act! "load-fonts" load-fonts!)
   (on-act! "source" #(set! (.-href (.-location js/window))
                            "https://github.com/cloud-itonami/inkan")))
 
-(defn- await-fonts! []
-  ;; **フォントが載る前に canvas に描くと別の書体で焼き込まれる。** SVG は
-  ;; 後からフォントが来れば描き直るが、canvas は一発勝負なので待つ。
-  (-> (.-ready (.-fonts js/document))
-      (.then (fn [_]
-               (render-svg!)
-               (status! "書体を読み込みました。SVG / PNG で保存できます。")))
-      (.catch (fn [_] (status! "書体の読み込みに失敗しました（既定の明朝で表示しています）")))))
-
+;; 再読み込みしたとき、ブラウザが前回の選択を戻すことがある。
+(set! (.-value (el "f-font")) system-font)
+(web-fonts-selectable! false)
 (wire!)
 (render-svg!)
-(await-fonts!)
+(status! "SVG / PNG で保存できます。")
