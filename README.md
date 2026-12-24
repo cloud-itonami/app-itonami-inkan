@@ -90,4 +90,5 @@ kbb --backend sci --classpath src scripts/preview.cljk > /tmp/inkan-preview.html
 
 ## ライセンス
 
-MIT。フォントは同梱しておらず、Google Fonts の OFL フォントを利用側が読み込む。
+MIT。フォントは同梱していない。公開サイトは端末の明朝で開き、Google Fonts の OFL フォントは
+利用者がボタンを押したときだけ読み込む。

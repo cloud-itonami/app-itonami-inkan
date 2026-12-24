@@ -21,9 +21,9 @@
     DADS を選ぶことは dark を捨てることと同義（jp-go-dds の README が明記）。
     dark が要るなら kotoba-ui に戻すのが正しい分岐であって、dark を自作しない。
   - class 語彙が `dads-*`（上流忠実）+ `dds-ext-*`（layout 補助）になる。
-  - **外部リクエストは webfont だけ**。DADS 自体は外部リクエストゼロが既定だが、
-    印影の書体は Google Fonts の OFL フォントに依存するのでここだけ opt-in する
-    （書体こそがこの道具の中身なので、これは落とせない）。"
+  - **開いたときの外部リクエストはゼロ**。既定の書体は端末の明朝で、Google Fonts の
+    OFL 書体は利用者がボタンを押したときだけ読む。5 書体は太さ 1 つずつでも TTF で
+    約 45MB あり、同梱はしない。"
   (:require [kotoba.lang.text :as str]
             [jp-go-dds.core :as dds]
             [jp-go-dds.page :as dds-page]
@@ -40,6 +40,17 @@
    {:id "Yuji Syuku" :label "佑字 肅（楷書寄りの筆書体）"}
    {:id "Yuji Boku" :label "佑字 暴（行書寄りの筆書体）"}
    {:id "Noto Serif JP" :label "Noto Serif JP（標準的な明朝）"}])
+
+(def system-font
+  "既定の書体。CSS の総称 `serif` で、端末にある明朝が出る。読み込みは起きない。"
+  {:id "serif" :label "端末の明朝（既定・読み込みなし）"})
+
+(def fonts-href
+  "ボタンが押されたときに読む CSS。**この URL を `<link>` で head に置かないこと** ——
+  開いただけで Google に接続するようになる。"
+  (str "https://fonts.googleapis.com/css2?"
+       (str/join "&" (map #(str "family=" (str/replace (:id %) " " "+")) fonts))
+       "&display=block"))
 
 (def sizes
   "実際に流通している寸法。個人実印は 15.0〜18.0mm、銀行印 12.0〜13.5mm、
@@ -91,10 +102,21 @@
 
     (dds/form-field
      {:label "書体" :for "f-font" :support-id "f-font-support"
-      :support "いずれも OFL。篆書体・印相体は OFL のフォントが見つからず未対応です。"}
-     (dds/select {:id "f-font" :name "font" :value "Shippori Mincho"
+      :support "端末の明朝のほかは OFL の5書体で、下のボタンで読み込むと選べます。端末に明朝が無ければ別の書体で出ます。篆書体・印相体は OFL のフォントが見つからず未対応です。"}
+     (dds/select {:id "f-font" :name "font" :value (:id system-font)
                   :aria-describedby "f-font-support"}
-                 (mapv (fn [{:keys [id label]}] [id label]) fonts)))
+                 (mapv (fn [{:keys [id label]}] [id label]) (into [system-font] fonts))))
+
+    [:div {:class "inkan-fonts"}
+     (dds/button "Google Fonts（fonts.googleapis.com）から5書体を読み込む"
+                 {:type :outline :attrs {:data-act "load-fonts" :data-href fonts-href
+                                         :aria-describedby "load-fonts-support"}})
+     [:p {:class "dads-form-control-label__support-text" :id "load-fonts-support"}
+      "押すと、ブラウザが Google の fonts.googleapis.com と fonts.gstatic.com に接続します。"
+      "IP アドレス、ブラウザの種類、どの書体のどの文字のまとまりが要るかが Google に渡ります。"
+      "入力した文字列そのものは送りません。"
+      "読み込んだあとは、文字や書体を変えたときにも追加の取得が起きます。"
+      "押さなければ、このページはどちらにも接続しません。"]]
 
     (dds/form-field
      {:label "大きさ" :for "f-size"}
@@ -118,7 +140,7 @@
      (dds/button "SVG を保存" {:type :solid-fill :attrs {:data-act "save-svg"}})
      (dds/button "PNG を保存" {:type :outline :attrs {:data-act "save-png"}}))
     [:p {:class "dads-form-control-label__support-text" :id "status"}
-     "書体を読み込んでいます…"])))
+     "準備しています…"])))
 
 (def app-css
   "アプリ固有の CSS。**DADS token だけを参照し raw hex は書かない**
@@ -139,15 +161,8 @@
     "border-radius:12px;padding:1.5rem}"
     ".inkan-preview svg{inline-size:auto;block-size:auto;max-inline-size:100%}"
     ".inkan-raster{display:none}"
+    ".inkan-fonts .dads-button{white-space:normal}"
     ".inkan-note{color:var(--color-neutral-solid-gray-600);margin:.25rem 0 0}"]))
-
-(defn- font-links []
-  [[:link {:rel "preconnect" :href "https://fonts.googleapis.com"}]
-   [:link {:rel "preconnect" :href "https://fonts.gstatic.com" :crossorigin "anonymous"}]
-   [:link {:rel "stylesheet"
-           :href (str "https://fonts.googleapis.com/css2?"
-                      (str/join "&" (map #(str "family=" (str/replace (:id %) " " "+")) fonts))
-                      "&display=block")}]])
 
 (defn- limits []
   (dds/stack
@@ -209,23 +224,19 @@
   [dds-css]
   (dds-page/->page
    {:title "inkan — 印影をつくる"
-    :description "氏名・社名から日本の印章の印影を組版し、SVG と PNG で書き出します。OFL フォントのみ使用。"
+    :description "氏名・社名から日本の印章の印影を組版し、SVG と PNG で書き出します。"
     :lang "ja"
     :css dds-css
-    :app-css app-css
-    ;; DADS は外部リクエストゼロが既定。ここだけ opt-out するのは、印影の書体
-    ;; そのものが Google Fonts の OFL フォントだから（`:google-fonts?` は DADS 用の
-    ;; Noto Sans JP なので使わず、必要な 5 書体を自分で張る）。
-    :head (font-links)}
+    :app-css app-css}
    (view)
    ;; 失敗したときに黙って空白にしない。
    [:script (str "window.addEventListener('error',function(e){"
                  "var s=document.getElementById('status');"
                  "if(s){s.textContent='読み込みに失敗しました: '+(e.message||e);}});")]
-   ;; `crossorigin` が無いと、CDN スクリプト内で起きた例外は `window.onerror` に
-   ;; "Script error." としか渡らず、原因が読めない。
-   [:script {:src "https://cdn.jsdelivr.net/npm/scittle@0.6.22/dist/scittle.js"
-             :crossorigin "anonymous"}]
+   ;; scittle 0.6.22 は配信側がページの隣に置く（同一オリジン）。CDN から読むと、
+   ;; 開いただけで第三者のホストに『誰がいつ開いたか』が渡る。
+   [:script {:src "./scittle.js"}]
+   [:script {:type "application/x-scittle" :src "./kotoba/lang/text.cljs"}]
    [:script {:type "application/x-scittle" :src "./inkan/geometry.cljk"}]
    [:script {:type "application/x-scittle" :src "./inkan/svg.cljk"}]
    [:script {:type "application/x-scittle" :src "./page.cljk"}]))
